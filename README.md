@@ -99,3 +99,9 @@ Cuando intentes hacer `git commit` (o ejecutando `python .ai/scripts/gatekeeper.
 Este proyecto está diseñado para recibir contribuciones sin tocar el backend:
 * **Nuevos Idiomas:** Añade una nueva clave de idioma (ej. `pt`, `fr`, `de`) dentro de `static/i18n.js`.
 * **Nuevos Modelos o Editores:** Edita `registry/models.json` o `registry/targets.json` (o usa el botón **⚙️ Editar Modelos / Editores** en la interfaz web) y envía un *Pull Request*.
+
+---
+
+## License
+
+See
