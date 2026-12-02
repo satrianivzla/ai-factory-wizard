@@ -4,7 +4,9 @@ Generador web tipo **Step Wizard** construido con **FastAPI** que crea líneas d
 
 Permite estandarizar el flujo de trabajo con agentes (**Brain + Spec Writer + Builder TDD + Revisores en Paralelo + Gatekeeper Determinista**) y exportar toda la configuración en un archivo `.zip` listo para descomprimir en cualquier proyecto, ya sea que utilices **VS Code** (Cline, Kilo Code, Roo Code, GitHub Copilot, CodeGPT) o editores independientes como **Google Antigravity**.
 
-![AI Factory Architecture](static/diagram.svg)
+<p align="center">
+  <img src="banner.svg" alt="AI Factory Wizard Banner" width="100%" />
+</p>
 
 ---
 
