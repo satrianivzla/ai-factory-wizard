@@ -46,7 +46,7 @@ ai-factory-wizard/
 
 ### 1. Clonar e instalar dependencias
 ```bash
-git clone https://github.com
+git clone https://github.com/ai-factory-wizard
 cd ai-factory-wizard
 
 python -m venv .venv
