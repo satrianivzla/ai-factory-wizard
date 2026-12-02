@@ -1,0 +1,32 @@
+{
+  "stations": [
+    {
+      "id": "spec_writer",
+      "name": "1. Spec Writer (Arquitecto)",
+      "role_desc": "Lee el Brain y convierte tareas o bugs en especificaciones técnicas sin tocar código.",
+      "option_a": { "model": "claude-opus-4", "provider": "Anthropic (API Pago)" },
+      "option_b": { "model": "gemini-2.5-pro", "provider": "Google AI Studio (Gratis)" }
+    },
+    {
+      "id": "builder",
+      "name": "2. Builder (Programador TDD)",
+      "role_desc": "Escribe tests primero y luego programa hasta que pasen todas las pruebas.",
+      "option_a": { "model": "claude-sonnet-4", "provider": "Anthropic (API Pago)" },
+      "option_b": { "model": "qwen2.5-coder:14b", "provider": "Ollama (Local Gratis)" }
+    },
+    {
+      "id": "reviewer_sec",
+      "name": "3A. Revisor de Seguridad y Arquitectura",
+      "role_desc": "Audita vulnerabilidades y cumplimiento de reglas usando un modelo distinto al Builder.",
+      "option_a": { "model": "gpt-4.1", "provider": "OpenAI (API Pago)" },
+      "option_b": { "model": "deepseek-r1:14b", "provider": "Ollama (Local Gratis)" }
+    },
+    {
+      "id": "reviewer_ux",
+      "name": "3B. Revisor de UI / UX y Código",
+      "role_desc": "Verifica consistencia visual, flujos de usuario y limpieza del código.",
+      "option_a": { "model": "gemini-2.5-pro", "provider": "Google (API Pago)" },
+      "option_b": { "model": "gemini-2.5-flash", "provider": "Google AI Studio (Gratis)" }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "targets": [
+    {
+      "id": "kilocode",
+      "name": "Kilo Code (VS Code)",
+      "output_path": ".kilocoderules",
+      "custom_modes_path": ".kilocodemodes",
+      "desc": "Genera reglas base y modos personalizados por estación."
+    },
+    {
+      "id": "cline",
+      "name": "Cline / Roo Code (VS Code)",
+      "output_path": ".clinerules",
+      "custom_modes_path": ".roomodes",
+      "desc": "Compatible con Cline y Roo Code con roles separados."
+    },
+    {
+      "id": "antigravity",
+      "name": "Google Antigravity",
+      "output_path": ".agent/rules/factory-rules.md",
+      "custom_modes_path": "GEMINI.md",
+      "desc": "Estructura nativa de reglas y contexto global para Antigravity."
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot (VS Code)",
+      "output_path": ".github/copilot-instructions.md",
+      "custom_modes_path": null,
+      "desc": "Instrucciones globales del repositorio para Copilot."
+    },
+    {
+      "id": "codegpt",
+      "name": "CodeGPT / Estándar Abierto",
+      "output_path": "AGENTS.md",
+      "custom_modes_path": null,
+      "desc": "Archivo estándar leído por CodeGPT, Codex y agentes CLI."
+    }
+  ]
+}
