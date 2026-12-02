@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="app_title">AI Factory Wizard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
+  <link rel="manifest" href="/static/site.webmanifest">
+  <script defer src="/static/i18n.js"></script>
+  <script defer src="/static/wizard.js"></script>
+  
+</head>
+<body>
+  <div id="wizard-config"
+       class="container"
+       data-models='{{ models_json | tojson }}'
+       data-targets='{{ targets_json | tojson }}'>
+
+    <!-- Barra Superior -->
+    <div class="top-bar">
+      <button id="btn-tour" class="pill-btn pill-tour" data-i18n="btn_tour">🎓 Tour Guiado (Ejemplo)</button>
+      <button id="btn-open-registry" class="pill-btn" data-i18n="btn_edit_reg">⚙️ Editar Modelos / Editores</button>
+      <button id="btn-lang" class="pill-btn" data-i18n="btn_lang" data-i18n-aria="btn_lang_aria">🌐 EN / ES</button>
+      <button id="btn-theme" class="pill-btn">☀️ Modo Claro</button>
+    </div>
+
+    <p align="center">
+  <img src="static/banner.svg" alt="AI Factory Wizard Banner" width="100%" />
+</p>
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>🏭 AI Factory Wizard</h1>
+        <p data-i18n="subtitle">Generador agnóstico de líneas de ensamblaje con agentes para VS Code y Antigravity</p>
+      </div>
+      <span id="step-indicator" class="badge">Paso 1 de 4</span>
+    </div>
+
+    <!-- Banner del Tour Interactivo -->
+    <div id="tour-banner" class="tour-banner">
+      <div id="tour-message" class="tour-text"></div>
+      <button id="btn-close-tour" class="pill-btn" data-i18n="btn_close_tour">✕ Cerrar Tour</button>
+    </div>
+
+    <!-- Barra de Progreso -->
+    <div class="progress-bar">
+      <div id="prog-1" class="progress-step active"></div>
+      <div id="prog-2" class="progress-step"></div>
+      <div id="prog-3" class="progress-step"></div>
+      <div id="prog-4" class="progress-step"></div>
+    </div>
+
+    <div class="card">
+      <!-- PASO 1 -->
+      <div id="panel-1" class="step-panel active">
+        <h2 data-i18n="s1_title">1. Configuración Inicial y Editores</h2>
+        <p class="subtitle" data-i18n="s1_sub">Elige tu perfil de modelos y los entornos donde vas a programar.</p>
+
+        <span class="label" data-i18n="s1_budget">Perfil de Modelos (Preset Rápido)</span>
+        <div class="grid-2">
+          <div id="card-opt-a" class="option-card">
+            <div class="option-title" style="color:#818cf8" data-i18n="opt_a_title">Opción A: Máxima Potencia (Pago)</div>
+            <div class="option-desc" data-i18n="opt_a_desc">Claude Opus/Sonnet, GPT-4.1 y Gemini Pro vía APIs comerciales.</div>
+          </div>
+          <div id="card-opt-b" class="option-card selected-green">
+            <div class="option-title" style="color:#34d399" data-i18n="opt_b_title">Opción B: Costo Cero (Gratis + Local)</div>
+            <div class="option-desc" data-i18n="opt_b_desc">Gemini AI Studio (Free Tier) + Qwen Coder y DeepSeek en Ollama.</div>
+          </div>
+        </div>
+
+        <span class="label" data-i18n="s1_targets">Editores y Extensiones Destino (Multi-selección)</span>
+        <div id="targets-grid" class="grid-2"></div>
+      </div>
+
+      <!-- PASO 2 -->
+      <div id="panel-2" class="step-panel">
+        <h2 data-i18n="s2_title">2. El Brain (Memoria Persistente)</h2>
+        <p class="subtitle" data-i18n="s2_sub">Define las reglas de arquitectura que evitarán que los agentes alucinen.</p>
+
+        <div class="form-group">
+          <label class="label" data-i18n="s2_name">Nombre del Proyecto</label>
+          <input type="text" id="project-name" value="" />
+        </div>
+        <div class="form-group">
+          <label class="label" data-i18n="s2_stack">Stack Tecnológico</label>
+          <input type="text" id="stack" value="" />
+        </div>
+        <div class="form-group">
+          <label class="label" data-i18n="s2_rules">Reglas de Arquitectura y Convenciones</label>
+          <textarea id="arch-rules" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="label" data-i18n="s2_crit">Rutas Críticas (Separadas por coma - Bloquean auto-merge)</label>
+          <input type="text" id="critical-paths" value="/migrations, /auth, .env, docker-compose.yml" />
+        </div>
+      </div>
+
+      <!-- PASO 3 -->
+      <div id="panel-3" class="step-panel">
+        <h2 data-i18n="s3_title">3. Estaciones de Ensamblaje</h2>
+        <p class="subtitle" data-i18n="s3_sub">Ajusta qué modelo opera en cada estación.</p>
+        <div id="stations-list"></div>
+      </div>
+
+      <!-- PASO 4 -->
+      <div id="panel-4" class="step-panel">
+        <h2 data-i18n="s4_title">4. Estructura Lista para Exportar</h2>
+        <p class="subtitle" data-i18n="s4_sub">Se generará un paquete .zip listo para descomprimir en la raíz de tu repositorio.</p>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-githook" checked />
+          <span data-i18n="s4_hook">Incluir instalador automático de Git Hook (pre-commit Gatekeeper)</span>
+        </label>
+
+        <div id="tree-preview" class="tree-box"></div>
+
+        <div class="action-stack">
+          <button id="btn-download" class="btn btn-download" data-i18n="btn_download">⬇️ Descargar AI Factory (.ZIP)</button>
+          <button id="btn-reset" class="btn btn-reset" data-i18n="btn_reset">🔄 Crear Nuevo Proyecto desde Cero</button>
+        </div>
+      </div>
+
+      <!-- NAVEGACIÓN -->
+      <div class="nav-footer">
+        <button id="btn-prev" class="btn btn-secondary" data-i18n="btn_prev">← Anterior</button>
+        <button id="btn-next" class="btn btn-primary" data-i18n="btn_next">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- FOOTER DE COPYRIGHT / REPOSITORIO -->
+    <footer class="footer">
+      <p>
+        <strong data-i18n="footer_name">AI Factory Wizard</strong>
+        <span data-i18n="footer_desc"> · Open Source Software Factory Generator · </span>
+        <a href="https://github.com/satrianivzla/ai-factory-wizard" target="_blank" rel="noopener" data-i18n="footer_link">GitHub Repository</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- MODAL: EDITOR VISUAL DE REGISTROS JSON -->
+  <div id="registry-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 data-i18n="modal_title">⚙️ Editor de Catálogos (models.json / targets.json)</h3>
+        <button id="btn-close-modal" class="pill-btn" data-i18n="btn_close_modal" data-i18n-aria="btn_close_modal_aria">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button id="tab-models" class="btn btn-primary">models.json</button>
+        <button id="tab-targets" class="btn btn-secondary">targets.json</button>
+      </div>
+      <textarea id="json-editor-area" class="json-editor"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1rem;">
+        <button id="btn-save-registry" class="btn btn-primary" data-i18n="btn_save">💾 Guardar y Recargar</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
