@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420">
+  <defs>
+    <style>
+      .bg { fill: #090d16; }
+      .box { fill: #111827; stroke: #334155; stroke-width: 2; }
+      .box-accent { fill: #1e1b4b; stroke: #6366f1; stroke-width: 2; }
+      .box-green { fill: #064e3b; stroke: #10b981; stroke-width: 2; }
+      .title { fill: #f8fafc; font-family: system-ui, -apple-system, sans-serif; font-size: 15px; font-weight: bold; }
+      .sub { fill: #94a3b8; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; }
+      .label { fill: #38bdf8; font-family: monospace; font-size: 11px; font-weight: bold; }
+      .arrow { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <rect width="920" height="420" class="bg" rx="16" />
+
+  <text x="30" y="38" class="title" style="font-size:18px; fill:#818cf8;">AI Factory Wizard — Flujo de Arquitectura / Architecture Flow</text>
+
+  <rect x="30" y="65" width="230" height="105" rx="12" class="box-accent" />
+  <text x="48" y="92" class="title">1. Web Step Wizard</text>
+  <text x="48" y="114" class="sub">FastAPI + i18n (ES/EN)</text>
+  <text x="48" y="132" class="sub">models.json &amp; targets.json</text>
+  <text x="48" y="152" class="label">Exporta: ai-factory.zip</text>
+
+  <line x1="260" y1="117" x2="325" y2="117" class="arrow" />
+
+  <rect x="330" y="65" width="250" height="105" rx="12" class="box" />
+  <text x="348" y="92" class="title">2. Project Brain (Memoria)</text>
+  <text x="348" y="114" class="sub">.ai/brain/architecture.md</text>
+  <text x="348" y="132" class="sub">.ai/brain/lessons.md</text>
+  <text x="348" y="152" class="label">VS Code / Antigravity Rules</text>
+
+  <line x1="580" y1="117" x2="645" y2="117" class="arrow" />
+
+  <rect x="650" y="65" width="240" height="105" rx="12" class="box" />
+  <text x="668" y="92" class="title">3. Estación: Spec Writer</text>
+  <text x="668" y="114" class="sub">Gemini Pro / Claude Opus</text>
+  <text x="668" y="132" class="sub">Lee Brain y redacta plan</text>
+  <text x="668" y="152" class="label">.ai/specs/current-spec.md</text>
+
+  <path d="M 770 170 L 770 215 L 145 215 L 145 250" class="arrow" />
+
+  <rect x="30" y="255" width="230" height="115" rx="12" class="box" />
+  <text x="48" y="282" class="title">4. Estación: Builder TDD</text>
+  <text x="48" y="304" class="sub">Qwen Coder / Claude Sonnet</text>
+  <text x="48" y="322" class="sub">Test falla -&gt; Código -&gt; Pasa</text>
+  <text x="48" y="344" class="label">Código + Pruebas Unitarias</text>
+
+  <line x1="260" y1="312" x2="325" y2="312" class="arrow" />
+
+  <rect x="330" y="255" width="250" height="115" rx="12" class="box" />
+  <text x="348" y="282" class="title">5. Revisores en Paralelo</text>
+  <text x="348" y="304" class="sub">Seguridad: DeepSeek / GPT</text>
+  <text x="348" y="322" class="sub">UI / UX: Gemini Flash</text>
+  <text x="348" y="344" class="label">Auditoría sin sesgo de modelo</text>
+
+  <line x1="580" y1="312" x2="645" y2="312" class="arrow" />
+
+  <rect x="650" y="255" width="240" height="115" rx="12" class="box-green" />
+  <text x="668" y="282" class="title">6. Gatekeeper (Git Hook)</text>
+  <text x="668" y="304" class="sub">.ai/scripts/gatekeeper.py</text>
+  <text x="668" y="322" class="sub">¿Toca rutas críticas?</text>
+  <text x="668" y="344" class="label" style="fill:#fbbf24;">SÍ: PR Humano | NO: Merge</text>
+</svg>
