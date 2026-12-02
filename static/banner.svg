@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060913" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818cf8" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="0.6" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bgGrad)" rx="20" />
+  <rect width="1280" height="640" fill="url(#grid)" rx="20" />
+
+  <circle cx="250" cy="180" r="220" fill="#4f46e5" opacity="0.14" />
+  <circle cx="1050" cy="480" r="240" fill="#10b981" opacity="0.12" />
+
+  <rect x="80" y="70" width="340" height="36" rx="18" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5" />
+  <text x="250" y="93" text-anchor="middle" fill="#a5b4fc" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="bold" letter-spacing="1">
+    ⚡ OPEN SOURCE · FASTAPI STEP WIZARD
+  </text>
+
+  <text x="80" y="185" fill="url(#titleGrad)" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="900" letter-spacing="-1.5">
+    AI Factory Wizard
+  </text>
+
+  <text x="80" y="240" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500">
+    Stop chatting line-by-line. Build auditable, TDD-driven
+  </text>
+  <text x="80" y="276" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500">
+    Software Factories for any editor in 60 seconds.
+  </text>
+
+  <rect x="80" y="335" width="250" height="125" rx="14" fill="url(#cardGrad)" stroke="#6366f1" stroke-width="2" />
+  <text x="102" y="370" fill="#818cf8" font-family="monospace" font-size="14" font-weight="bold">01 // MEMORY</text>
+  <text x="102" y="400" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="bold">Project Brain</text>
+  <text x="102" y="428" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Architecture &amp; Lessons</text>
+
+  <text x="348" y="405" fill="#64748b" font-family="monospace" font-size="24" font-weight="bold">→</text>
+
+  <rect x="375" y="335" width="250" height="125" rx="14" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="2" />
+  <text x="397" y="370" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">02 // ARCHITECT</text>
+  <text x="397" y="400" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="bold">Spec Writer</text>
+  <text x="397" y="428" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Gemini Pro / Claude Opus</text>
+
+  <text x="643" y="405" fill="#64748b" font-family="monospace" font-size="24" font-weight="bold">→</text>
+
+  <rect x="670" y="335" width="250" height="125" rx="14" fill="url(#cardGrad)" stroke="#a855f7" stroke-width="2" />
+  <text x="692" y="370" fill="#c084fc" font-family="monospace" font-size="14" font-weight="bold">03 // PRODUCTION</text>
+  <text x="692" y="400" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="bold">TDD Builder</text>
+  <text x="692" y="428" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Qwen Coder / Sonnet + Skills</text>
+
+  <text x="938" y="405" fill="#64748b" font-family="monospace" font-size="24" font-weight="bold">→</text>
+
+  <rect x="965" y="335" width="235" height="125" rx="14" fill="url(#cardGrad)" stroke="#10b981" stroke-width="2" />
+  <text x="987" y="370" fill="#34d399" font-family="monospace" font-size="14" font-weight="bold">04 // RISK GATE</text>
+  <text x="987" y="400" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="bold">Git Gatekeeper</text>
+  <text x="987" y="428" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Deterministic Pre-Commit</text>
+
+  <rect x="80" y="505" width="1120" height="65" rx="12" fill="#0b1120" stroke="#1e293b" stroke-width="1.5" />
+  <text x="110" y="544" fill="#94a3b8" font-family="monospace" font-size="15" font-weight="bold">
+    WORKS WITH:
+  </text>
+  <text x="235" y="544" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="16" font-weight="600">
+    VS Code · Google Antigravity · Cline · Kilo Code · Roo Code · GitHub Copilot · Ollama · Gemini Free Tier
+  </text>
+</svg>
