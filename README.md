@@ -5,7 +5,7 @@
 </p>
 
 [![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/satrianivzla/ai-factory-wizard/blob/master/README.md)
-[![es](https://img.shields.io/badge/lang-es-yellow.svg)](https://github.com/satrianivzla/ai-factory-wizard/blob/master/README.es.md)
+[![es](https://img.shields.io/badge/lang-es-yellow.svg)](h[ttps://github.com/satrianivzla/ai-factory-wizard/blob/master/])
 
 Generador web tipo **Step Wizard** construido con **FastAPI** que crea líneas de ensamblaje de desarrollo asistido por IA (*Software Factories*) repetibles, auditables y agnósticas al editor.
 
