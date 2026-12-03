@@ -1,107 +1,107 @@
 # 🏭 AI Factory Wizard
 
-<p align="center">
-  <img src="banner.svg" alt="AI Factory Wizard Banner" width="100%" />
-</p>
-
 [![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/satrianivzla/ai-factory-wizard/blob/master/README.md)
 [![es](https://img.shields.io/badge/lang-es-yellow.svg)](https://github.com/satrianivzla/ai-factory-wizard/blob/master/readme.es.md)
 
-Generador web tipo **Step Wizard** construido con **FastAPI** que crea líneas de ensamblaje de desarrollo asistido por IA (*Software Factories*) repetibles, auditables y agnósticas al editor.
+A **Step Wizard**-style web generator built with **FastAPI** that creates repeatable, auditable, editor-agnostic AI-assisted development pipelines (*Software Factories*).
 
-Permite estandarizar el flujo de trabajo con agentes (**Brain + Spec Writer + Builder TDD + Revisores en Paralelo + Gatekeeper Determinista**) y exportar toda la configuración en un archivo `.zip` listo para descomprimir en cualquier proyecto, ya sea que utilices **VS Code** (Cline, Kilo Code, Roo Code, GitHub Copilot, CodeGPT) o editores independientes como **Google Antigravity**.
+It standardizes agent workflows (**Brain + Spec Writer + TDD Builder + Parallel Reviewers + Deterministic Gatekeeper**) and exports the entire configuration as a `.zip` file ready to extract into any project, whether you use **VS Code** (Cline, Kilo Code, Roo Code, GitHub Copilot, CodeGPT) or standalone editors such as **Google Antigravity**.
 
-## ✨ Características Principales
-
-* **Perfiles de Costo Preconfigurados (1 clic):**
-  * **Opción A (Máxima Potencia - Pago):** Configura modelos comerciales de alto razonamiento (Claude Opus/Sonnet, GPT-4.1, Gemini Pro).
-  * **Opción B (Costo Cero - Gratis + Local):** Combina la capa gratuita de **Google AI Studio (Gemini)** para planificación con modelos locales en **Ollama** (`Qwen 2.5 Coder`, `DeepSeek R1`) para programación y auditoría sin sesgos.
-* **Tour Interactivo Guiado:** Incluye un recorrido práctico con un caso real (una tienda online) pensado para usuarios sin experiencia previa en programación.
-* **Editor Visual de Catálogos y Multi-idioma (`i18n`):** Interfaz bilingüe (**Español / Inglés**) con modo **Oscuro / Claro** y editor integrado en la web para actualizar `models.json` y `targets.json` sin tocar código.
-* **Control Determinista + Git Hooks (`Gatekeeper`):** Incluye `gatekeeper.py` y un instalador automático de *Git Hook* (`pre-commit`) que bloquea el *commit* si los agentes modifican rutas críticas (como `/migrations`, `/auth` o `.env`), exigiendo aprobación humana.
+![AI Factory Architecture](diagram.svg)
 
 ---
 
-## 📂 Estructura del Proyecto
+## ✨ Key Features
+
+* **One-Click Preset Cost Profiles:**
+  * **Option A (Maximum Power - Paid):** Configures high-reasoning commercial models (Claude Opus/Sonnet, GPT-4.1, Gemini Pro).
+  * **Option B (Zero Cost - Free + Local):** Combines the free **Google AI Studio (Gemini)** tier for planning with local **Ollama** models (`Qwen 2.5 Coder`, `DeepSeek R1`) for unbiased coding and auditing.
+* **Interactive Guided Tour:** Includes a hands-on walkthrough using a real-world example (an online store), designed for users with no prior programming experience.
+* **Visual Catalog and Multilingual Editor (`i18n`):** A bilingual (**Spanish / English**) interface with **Dark / Light** mode and a built-in web editor for updating `models.json` and `targets.json` without touching code.
+* **Deterministic Controls + Git Hooks (`Gatekeeper`):** Includes `gatekeeper.py` and an automatic *Git hook* (`pre-commit`) installer that blocks commits if agents modify critical paths (such as `/migrations`, `/auth`, or `.env`), requiring human approval.
+
+---
+
+## 📂 Project Structure
 
 ```text
 ai-factory-wizard/
-├── main.py                  # Backend FastAPI, API de registros y generador ZIP
-├── requirements.txt         # Dependencias de Python
-├── diagram.svg              # Diagrama vectorial de arquitectura
-├── README.md                # Documentación del proyecto
-├── registry/                # Catálogos editables desde la web o manualmente
-│   ├── models.json          # Estaciones y perfiles (Opción A vs Opción B)
-│   └── targets.json         # Mapeo de rutas por editor y extensión
+├── main.py                  # FastAPI backend, registry API, and ZIP generator
+├── requirements.txt         # Python dependencies
+├── diagram.svg              # Vector architecture diagram
+├── README.md                # Project documentation
+├── registry/                # Catalogs editable in the web interface or manually
+│   ├── models.json          # Stations and profiles (Option A vs. Option B)
+│   └── targets.json         # Path mappings by editor and extension
 ├── static/
-│   ├── style.css            # Estilos Dark / Light Mode sin dependencias externas
-│   ├── i18n.js              # Diccionario de idiomas (ES / EN) y textos del Tour
-│   └── wizard.js            # Lógica reactiva del Step Wizard
+│   ├── style.css            # Dark / Light mode styles with no external dependencies
+│   ├── i18n.js              # Language dictionary (ES / EN) and tour text
+│   └── wizard.js            # Reactive Step Wizard logic
 └── templates/
-    └── index.html           # Interfaz web UX/UI
+    └── index.html           # Web UX/UI
 ```
 
 ---
 
-## 🚀 Instalación y Uso del Generador
+## 🚀 Installing and Using the Generator
 
-### 1. Clonar e instalar dependencias
+### 1. Clone the repository and install dependencies
 ```bash
-git clone https://github.com/ai-factory-wizard
+git clone https://github.com
 cd ai-factory-wizard
 
 python -m venv .venv
-# En Windows (PowerShell):
+# On Windows (PowerShell):
 .venv\Scripts\Activate.ps1
-# En Linux / macOS:
+# On Linux / macOS:
 source .venv/bin/activate
 
 pip install -r requirements.txt
 ```
 
-### 2. Iniciar el servidor web
+### 2. Start the web server
 ```bash
 uvicorn main:app --reload
 ```
-Abre `http://127.0.0.1:8000` en tu navegador, configura tu proyecto (o pulsa **🎓 Tour Guiado** para ver un ejemplo) y descarga el archivo `.zip`.
+Open `http://127.0.0.1:8000` in your browser, configure your project (or click **🎓 Guided Tour** to see an example), and download the `.zip` file.
 
 ---
 
-## 🛠️ Cómo usar la fábrica paso a paso dentro de VS Code / Antigravity
+## 🛠️ Step-by-Step: Using the Factory in VS Code / Antigravity
 
-Una vez descargado el archivo `ai-factory-tu-proyecto.zip`, sigue estos pasos en tu repositorio:
+After downloading `ai-factory-your-project.zip`, follow these steps in your repository:
 
-### Paso 1: Extraer e instalar el Gatekeeper
-1. Descomprime el contenido del `.zip` directamente en la **carpeta raíz** de tu proyecto.
-2. *(Opcional recomendado)* Abre una terminal en la raíz de tu proyecto y activa el bloqueo automático de seguridad antes de cada *commit*:
+### Step 1: Extract the files and install the Gatekeeper
+1. Extract the contents of the `.zip` directly into your project's **root directory**.
+2. *(Recommended, but optional)* Open a terminal in your project root and enable automatic checks before each *commit*:
    ```bash
    python .ai/scripts/install_git_hook.py
    ```
 
-### Paso 2: Ejecutar las estaciones en VS Code (Kilo Code / Cline / Roo Code)
-Las extensiones leerán automáticamente `.kilocodemodes` / `.roomodes` y mostrarán tus estaciones en el selector de modos:
-1. **Modo `1. Spec Writer (Arquitecto)`:** Escribe tu petición (ej. *"Crea el módulo de registro de usuarios"*). El agente leerá `.ai/brain/architecture.md` y generará el plan técnico en `.ai/specs/current-spec.md` sin tocar código.
-2. **Revisión Rápida:** Lee `.ai/specs/current-spec.md` para confirmar que el plan coincide con lo que buscas.
-3. **Modo `2. Builder (Programador TDD)`:** Dile *"Implementa la spec actual"*. El agente creará primero las pruebas unitarias, escribirá el código hasta que pasen y verificará las reglas del *Brain*.
-4. **Modo `3. Revisor Auditor`:** Pídele *"Audita los cambios actuales"* para detectar vulnerabilidades o deuda técnica antes de cerrar.
+### Step 2: Run the stations in VS Code (Kilo Code / Cline / Roo Code)
+The extensions automatically read `.kilocodemodes` / `.roomodes` and show your stations in the mode selector:
+1. **`1. Spec Writer (Architect)` mode:** Enter your request (e.g., *"Create the user registration module."*). The agent reads `.ai/brain/architecture.md` and creates a technical plan in `.ai/specs/current-spec.md` without modifying code.
+2. **Quick Review:** Read `.ai/specs/current-spec.md` to confirm the plan matches what you want.
+3. **`2. Builder (TDD Programmer)` mode:** Tell it, *"Implement the current spec."* The agent writes unit tests first, then writes code until they pass and verifies the *Brain* rules.
+4. **`3. Auditor Reviewer` mode:** Ask it to *"Audit the current changes"* to identify vulnerabilities or technical debt before wrapping up.
 
-### Paso 3: Ejecutar en Google Antigravity
-Antigravity detecta automáticamente `.agent/rules/factory-rules.md` y `GEMINI.md` como contexto global del espacio de trabajo:
-1. Abre el panel de agente en modo **Planning** y pídele: *"Lee `.ai/brain/architecture.md` y genera una spec en `.ai/specs/` para [tu tarea]"*.
-2. Tras aprobar el plan generado en el artefacto, cambia a ejecución para que implemente siguiendo el flujo TDD definido en las reglas.
+### Step 3: Run it in Google Antigravity
+Antigravity automatically detects `.agent/rules/factory-rules.md` and `GEMINI.md` as workspace-wide context:
+1. Open the agent panel in **Planning** mode and ask: *"Read `.ai/brain/architecture.md` and generate a spec in `.ai/specs/` for [your task]."*
+2. After approving the plan in the artifact, switch to execution so it can implement the plan using the TDD workflow defined in the rules.
 
-### Paso 4: Auditoría Determinista (`Gatekeeper`)
-Cuando intentes hacer `git commit` (o ejecutando `python .ai/scripts/gatekeeper.py`), el script inspeccionará los archivos modificados:
-* Si **no** toca rutas críticas, aprobará el cambio (`[SAFE]`).
-* Si toca archivos sensibles (`/auth`, `/migrations`, `.env`), bloqueará el *commit* (`[ALERT] HUMAN APPROVAL REQUIRED`) para que revises el `git diff` manualmente.
+### Step 4: Deterministic auditing (`Gatekeeper`)
+When you run `git commit` (or execute `python .ai/scripts/gatekeeper.py`), the script inspects the modified files:
+* If no critical paths are affected, it approves the change (`[SAFE]`).
+* If sensitive files are affected (`/auth`, `/migrations`, `.env`), it blocks the *commit* (`[ALERT] HUMAN APPROVAL REQUIRED`) so you can review the `git diff` manually.
 
 ---
 
-## 🤝 Contribuciones (Añadir Idiomas o Modelos)
+## 🤝 Contributions (Adding Languages or Models)
 
-Este proyecto está diseñado para recibir contribuciones sin tocar el backend:
-* **Nuevos Idiomas:** Añade una nueva clave de idioma (ej. `pt`, `fr`, `de`) dentro de `static/i18n.js`.
-* **Nuevos Modelos o Editores:** Edita `registry/models.json` o `registry/targets.json` (o usa el botón **⚙️ Editar Modelos / Editores** en la interfaz web) y envía un *Pull Request*.
+This project is designed to accept contributions without changes to the backend:
+* **New Languages:** Add a language key (e.g., `pt`, `fr`, `de`) to `static/i18n.js`.
+* **New Models or Editors:** Edit `registry/models.json` or `registry/targets.json` (or use the **⚙️ Edit Models / Editors** button in the web interface) and submit a *Pull Request*.
 
 ---
 
