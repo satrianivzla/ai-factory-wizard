@@ -4,7 +4,7 @@
   <img src="banner.svg" alt="AI Factory Wizard Banner" width="100%" />
 </p>
 
-[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/satrianivzla/ai-factory-wizard/blob/master/README.md)
+[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/satrianivzla/ai-factory-wizard/blob/master/readme.md)
 [![es](https://img.shields.io/badge/lang-es-yellow.svg)]([ttps://github.com/satrianivzla/ai-factory-wizard/blob/master/readme.es.md])
 
 Generador web tipo **Step Wizard** construido con **FastAPI** que crea líneas de ensamblaje de desarrollo asistido por IA (*Software Factories*) repetibles, auditables y agnósticas al editor.
