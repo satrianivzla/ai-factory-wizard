@@ -7,7 +7,9 @@ A **Step Wizard**-style web generator built with **FastAPI** that creates repeat
 
 It standardizes agent workflows (**Brain + Spec Writer + TDD Builder + Parallel Reviewers + Deterministic Gatekeeper**) and exports the entire configuration as a `.zip` file ready to extract into any project, whether you use **VS Code** (Cline, Kilo Code, Roo Code, GitHub Copilot, CodeGPT) or standalone editors such as **Google Antigravity**.
 
-![AI Factory Architecture](diagram.svg)
+<p align="center">
+  <img src="banner.svg" alt="AI Factory Wizard Banner" width="100%" />
+</p>
 
 ---
 
