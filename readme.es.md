@@ -107,4 +107,4 @@ Este proyecto está diseñado para recibir contribuciones sin tocar el backend:
 
 ## License
 
-See Creative Commons Zero v1.0 Universal
+Bajo Creative Commons Zero v1.0 Universal
