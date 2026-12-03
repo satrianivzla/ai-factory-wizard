@@ -1,15 +1,15 @@
 # 🏭 AI Factory Wizard
 
+<p align="center">
+  <img src="banner.svg" alt="AI Factory Wizard Banner" width="100%" />
+</p>
+
 [![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/satrianivzla/ai-factory-wizard/blob/master/README.md)
 [![es](https://img.shields.io/badge/lang-es-yellow.svg)](https://github.com/satrianivzla/ai-factory-wizard/blob/master/readme.es.md)
 
 A **Step Wizard**-style web generator built with **FastAPI** that creates repeatable, auditable, editor-agnostic AI-assisted development pipelines (*Software Factories*).
 
 It standardizes agent workflows (**Brain + Spec Writer + TDD Builder + Parallel Reviewers + Deterministic Gatekeeper**) and exports the entire configuration as a `.zip` file ready to extract into any project, whether you use **VS Code** (Cline, Kilo Code, Roo Code, GitHub Copilot, CodeGPT) or standalone editors such as **Google Antigravity**.
-
-<p align="center">
-  <img src="banner.svg" alt="AI Factory Wizard Banner" width="100%" />
-</p>
 
 ---
 
